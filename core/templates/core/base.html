@@ -1,0 +1,55 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="pt-br">
+
+<head>
+    <meta charset="UTF-8">
+    <title>{% block title %}Sistema{% endblock %}</title>
+
+    <link rel="stylesheet" href="{% static 'core/css/base.css' %}">
+    {%block extra_css%}{%endblock%}
+</head>
+
+<body>
+
+    </header>
+    <nav class="navbar">
+        <div class="logo"><span class="user_name">Olá, {{ user.username }}</span></div>
+        
+        <div class="nav_menu">
+            {% if user.is_authenticated %}
+            <a href="{% url 'home' %}">Home</a>
+            <a href="{% url 'sobre' %}">Sobre</a>
+            <div class="dropdown">
+                <button class="dropbtn">Usuários ▼</button>
+                <div class="dropdown-content">
+                    <a href="{% url 'listausuario' %}">Listar Usuários</a>
+                    <a href="{% url 'novousuario' %}">Novo Usuário</a>
+                </div>
+            </div>
+            <div class="dropdown">
+                <button class="dropbtn">Carros ▼</button>
+                <div class="dropdown-content">
+                    <a href="{% url 'listacarros' %}">Listar Carros</a>
+                    <a href="{% url 'novocarro' %}">Novo Carro</a>
+                </div>
+            </div>
+            <a href="{% url 'signup' %}">Criar Conta</a>
+            <form action="{% url 'logout' %}" method="post" style="display:inline;">
+                {% csrf_token %}
+                <button type="submit" class="logout_btn">Sair</button>
+            </form>
+            {% else %}
+            <a href="{% url 'login' %}">Entrar</a>
+            {% endif %}
+        </div>
+    </nav>
+    </header>
+
+    <main>
+        {% block content %}{% endblock %}
+    </main>
+
+</body>
+
+</html>

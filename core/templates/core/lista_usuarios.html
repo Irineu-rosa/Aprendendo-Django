@@ -1,0 +1,30 @@
+{% extends 'core/table_base.html' %}
+
+{%block title_table%}
+    Usuários Cadastrados
+{% endblock %}
+
+{% block table_header %}
+    <th>ID</th>
+    <th>Nome</th>
+    <th>Idade</th>
+    <th>Ações</th>
+{% endblock %}
+
+{% block table_data %}
+        {% for usuario in usuarios %}
+            <tr>
+                <td>{{ usuario.id }}</td>
+                <td>{{ usuario.nome }}</td>
+                <td>{{ usuario.idade }} anos</td>
+                <td>
+                    <a href="{% url 'editarusuario' usuario.id %}">Editar</a>
+                    <a href="{% url 'deletarusuario' usuario.id %}">Excluir</a>
+                </td>
+            </tr>
+            {% empty %}
+            <tr>
+                <td colspan="4">Nenhum usuário cadastrado.</td>
+            </tr>
+        {% endfor %}
+{% endblock %}

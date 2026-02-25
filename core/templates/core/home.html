@@ -1,0 +1,19 @@
+{% extends 'core/base.html' %}
+
+{% block title %}Home{% endblock %}
+
+{% block content %}
+    <h2>Bem-vindo!</h2>
+    <p>Essa é a página inicial</p>
+    {% for usuario in usuarios %}
+        <h3>Usuario:</h3>
+        <p>Nome: {{ usuario.nome }}</p>
+        <p>Idade: {{ usuario.idade }}</p>
+
+        {% if usuario.idade >= 18 %}
+            <p>Maior de idade</p>
+        {% else %}
+            <p>Menor de idade</p>
+        {% endif %}
+    {% endfor %}
+{% endblock %}

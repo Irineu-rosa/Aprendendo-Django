@@ -1,0 +1,7 @@
+<h2>Tem certeza que deseja deletar {{ usuario.nome }}?</h2>
+
+<form method="post">
+    {% csrf_token %}
+    <button type="submit">Sim, deletar</button>
+    <a href="{% url 'listausuario' %}">Cancelar</a>
+</form>

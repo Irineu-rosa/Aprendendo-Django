@@ -1,0 +1,100 @@
+
+.navbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 14px 30px;
+  background: #0f172a;
+  color: white;
+}
+
+.logo {
+  font-size: 18px;
+  font-weight: 600;
+}
+
+.nav_menu {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+}
+
+.nav_menu a {
+  color: #e5e7eb;
+  text-decoration: none;
+  font-size: 14px;
+}
+
+.nav_menu a:hover {
+  color: #60a5fa;
+}
+
+.dropdown {
+  position: relative;
+}
+
+.dropbtn {
+  background: none;
+  border: none;
+  color: #e5e7eb;
+  font-size: 14px;
+  cursor: pointer;
+}
+
+.dropbtn:hover {
+  color: #60a5fa;
+}
+
+.dropdown-content {
+  display: none;
+  position: absolute;
+  top: 30px;
+  background: white;
+  min-width: 150px;
+  border-radius: 8px;
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.15);
+  overflow: hidden;
+  z-index: 1000;
+}
+
+.dropdown-content a {
+  display: block;
+  padding: 10px 14px;
+  color: #1f2937;
+  text-decoration: none;
+  font-size: 14px;
+}
+
+.dropdown-content a:hover {
+  background: #f1f5f9;
+}
+
+.dropdown:hover .dropdown-content,
+.dropdown:focus-within .dropdown-content {
+  display: block;
+}
+
+.nav_right {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+}
+
+.user_name {
+  font-size: 14px;
+  color: #e5e7eb;
+}
+
+.logout_btn {
+  background: #dc2626;
+  border: none;
+  padding: 6px 12px;
+  border-radius: 6px;
+  color: white;
+  cursor: pointer;
+  font-size: 13px;
+}
+
+.logout_btn:hover {
+  background: #b91c1c;
+}

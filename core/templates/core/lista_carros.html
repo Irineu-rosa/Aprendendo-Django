@@ -1,0 +1,32 @@
+{%extends "core/table_base.html"%}
+
+{% block title_table %}Carros cadastrados{% endblock %}
+
+
+        {% block table_header %}
+            <th>Modelo</th>
+            <th>Ano</th>
+            <th>Placa</th>
+            <th>Dono</th>
+            <th>Ações</th>
+        {% endblock %}        
+
+        {% block table_data %}
+            {% for carro in carros %}        
+                <tr>
+                    <td>{{ carro.modelo }}</td>
+                    <td>{{ carro.ano }}</td>
+                    <td>{{ carro.placa }}</td>
+                    <td>{{ carro.pessoa }}</td>
+                    <td>
+                        <a href="{% url 'editarcarro' carro.pk %}">Editar</a>   
+                        <a href="{% url 'deletarcarro' carro.pk %}">Deletar</a>
+                    </td>
+                </tr>
+            {%empty%}
+                <tr>
+                    <td colspan="5">Nenhum carro cadastrado.</td>
+                </tr>
+            {% endfor %}
+        {% endblock %}
+    </table>
